@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.motostack.lsp" android:versionCode="82" android:versionName="3.8.5">
+ <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="35"/>
+ <permission android:name="local.motostack.lsp.CONTROL" android:protectionLevel="signature"/>
+ <uses-permission android:name="local.motostack.lsp.CONTROL"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <application android:allowBackup="false" android:label="叠影多任务" android:theme="@android:style/Theme.Material.NoActionBar" android:icon="@drawable/ic_launcher" android:roundIcon="@drawable/ic_launcher">
+  <meta-data android:name="xposedmodule" android:value="true"/>
+  <meta-data android:name="xposedminversion" android:value="93"/>
+  <meta-data android:name="xposeddescription" android:value="叠影多任务：原生堆叠多任务与全局动态高刷。请勾选系统桌面和系统界面，分别用于桌面手势及小窗、息屏壁纸与信号。"/>
+  <meta-data android:name="xposedscope" android:resource="@array/scope"/>
+  <provider android:name=".Sens" android:authorities="local.motostack.lsp.tuning" android:exported="true"/>
+  <activity android:name=".Panel" android:exported="true" android:launchMode="singleTop">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="de.robv.android.xposed.category.MODULE_SETTINGS"/></intent-filter>
+  </activity>
+  <service android:name=".RateService" android:exported="false" android:foregroundServiceType="specialUse">
+   <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-controlled adaptive display refresh rate with automatic restoration"/>
+  </service>
+ </application>
+</manifest>
+
